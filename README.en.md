@@ -1,78 +1,122 @@
-# Frame Review · Local Photo Review Workbench
+<div align="center">
 
-[简体中文](README.md) · English
+# Frame Review
 
-Frame Review is a local workbench for photo culling and batch image review. Import a shoot, use separate image quality and aesthetic scores to narrow the shortlist, ask a vision agent to review the difficult picks, and export selected photos alongside a report that records where each result came from.
+**Local Photo Review Workbench · Batch Culling, Model-Specific Scoring, Vision-Agent Review & Traceable Exports**
 
-- **Cull photos** with model-specific score filters, side-by-side comparison, and stars for the versions you want to export.
-- **Run only the steps you need**, including quality scoring, aesthetic scoring, written critiques, crop suggestions, and external visual review.
-- **Keep results tied to the right image.** Original files are read-only. Originals, standardized copies, and crop candidates each retain their own scores and reviews.
-- **Work without a GPU.** Manual import, culling, cropping, and export work in External Agent / Manual mode without model weights or PyTorch.
+[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB.svg)](#quick-start-on-windows)
+[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](#quick-start-on-windows)
+[![Local-First](https://img.shields.io/badge/Architecture-Local--First-2EA043.svg)](#key-features)
+
+[简体中文](README.md) · **English**
+
+[Screenshots](#screenshots) · [Key Features](#key-features) · [Quick Start](#quick-start-on-windows) · [Modes & Models](#modes-and-models) · [Agent Review](#agent-workflows-and-visual-review) · [Development](#development)
+
+</div>
+
+---
+
+A local-first workbench for photo culling and batch image review. Import a shoot, narrow the shortlist with separate technical quality and aesthetic scores, hand borderline picks to a vision agent for visual verification, and export starred keepers alongside a traceable offline report.
+
+![Culling workspace showing three photos, model-specific scores, and recommendations from two vision agents](docs/screenshots/workspace.png)
+
+<p align="center"><sub>Sort a batch by individual model scores, inspect suggestions from multiple agents, and star the exact versions to export.</sub></p>
+
+## Key Features
+
+- **Independent per-model scores, no blended black-box total**: Technical quality (TOPIQ) and aesthetic scores (Q-ReAlign / AP V2.5) are displayed, filtered, and sorted separately without overwriting one another.
+- **Blind-first vision agent review**: External vision agents inspect actual image versions and seal independent observations before consulting prior scores; agent verdicts, human checks, and user stars are strictly separated and never auto-mutate your picks.
+- **Read-only originals with strict version isolation**: Originals, standardized copies, and crop candidates each keep their own scores and reviews. Exports preserve original filenames by default (crops receive `_cropN`).
+- **Works without a GPU**: Manual import, culling, side-by-side comparison, cropping, external agent review, and reporting all run in External Agent / Manual mode—no GPU, model weights, or PyTorch required.
 
 ## Screenshots
 
-![Culling workspace showing three photos, model-specific scores, and agent recommendations](docs/screenshots/workspace.png)
+| Lightbox & Multi-Agent Visual Review | Side-by-Side Comparison |
+| :---: | :---: |
+| [![A photo preview with separate reviews from two agents](docs/screenshots/visual-review.png)](docs/screenshots/visual-review.png) | [![Two photos and their model scores side by side](docs/screenshots/compare.png)](docs/screenshots/compare.png) |
+| Switch image versions in the lightbox, expand per-model critiques, or log human reviews | Compare framing and individual model scores side by side, then star your keeper directly |
 
-Within one batch, sort by model, review the agents' suggestions, and star the versions you want to export.
+<div align="center">
 
-| Side-by-side comparison | Agent visual review | Photo and report export |
-| --- | --- | --- |
-| [![Two photos and their model scores side by side](docs/screenshots/compare.png)](docs/screenshots/compare.png) | [![A photo preview with separate reviews from two agents](docs/screenshots/visual-review.png)](docs/screenshots/visual-review.png) | [![Export two selected photos and a report for the full batch](docs/screenshots/export.png)](docs/screenshots/export.png) |
+[![Export two selected photos and a report for the full batch](docs/screenshots/export.png)](docs/screenshots/export.png)
 
-Demo photos appear in these screenshots with permission.
+<sub>Unified export of starred photos and offline HTML / CSV / JSON reports. Demo photos appear in these screenshots with permission.</sub>
 
-## Quick start on Windows
+</div>
 
-1. Install Python 3.12. A source checkout without `frontend/dist/index.html` also needs Node.js 20+ and npm. A Windows release package with a prebuilt frontend can skip Node.js.
-2. Double-click **`一键安装.bat`** (Install). Choose External Agent / Manual to try culling and reporting. Choose a local mode and download the weights you need for model-based scoring.
-3. Double-click **`启动评审.bat`** (Start Frame Review), leave the window running, and open the [local workbench](http://127.0.0.1:8765). Use the language control in the app to switch to English.
+## Quick Start on Windows
 
-To install with an agent, point it to the [agent setup guide (Chinese)](INSTALL_FOR_AGENT.md). It covers checking Python, GPU availability and model readiness, and configuring the selected mode.
+1. **Get the repository**: Clone it or download and extract the ZIP archive:
+   ```powershell
+   git clone https://github.com/porfeng/frame-review.git
+   cd frame-review
+   ```
+2. **Prerequisites**: Install **Python 3.12**. A source checkout without `frontend/dist/index.html` also requires **Node.js 20+** and npm (future Windows release packages with a prebuilt frontend can skip Node.js).
+3. **Run the installer**: Double-click **`一键安装.bat`** in the project root and pick your preferred mode.
+4. **Launch the workbench**: Double-click **`启动评审.bat`**, keep the terminal open, and visit `http://127.0.0.1:8765` (use the language toggle in the top bar to switch to English).
 
-## From import to export
+> [!TIP]
+> **Want to try it without a GPU?** Pick **External Agent / Manual** in the setup wizard to start culling, comparing, running external agent reviews, and exporting reports immediately—no weights or PyTorch needed.
+>
+> **Installing via an agent?** Point your host agent to the [agent setup guide (Chinese)](INSTALL_FOR_AGENT.md) so it can inspect Python, GPU availability, and model readiness and configure the environment for you.
 
-1. **Import photos.** Frame Review supports JPG/JPEG, static PNG, and standard single-page TIFF. For film scans, you can check orientation and borders first. RAW/DNG support is pending.
-2. **Score by model.** Quick scoring can use TOPIQ for image quality and Q-ReAlign Mini for aesthetics. AP V2.5 is optional. Each model has its own scores, filters, and sort order.
-3. **Make your picks.** Open a photo at a larger size or compare several side by side. Check the exact versions you want to process next, and star the versions you want to export. Crop suggestions are candidates you can choose to adopt.
-4. **Review borderline picks.** Local Qwen can write aesthetic critiques. An external vision agent can inspect the photos and check existing scores or critiques against the visible evidence. Agent suggestions, human checks, and stars are recorded separately.
-5. **Export.** From the project page, copy starred versions, generate a report, or do both. Reports identify the versions and models used, with blank entries for missing scores. Offline reports include HTML, CSV, and JSON. Re-export to capture any new reviews.
+## From Import to Export
 
-## Modes and models
+1. **Import photos**: Supports JPG / JPEG, static PNG, and standard single-page TIFF. Film scans can be checked for orientation and borders first (RAW / DNG support is pending).
+2. **Score by model**: Quick scoring uses TOPIQ for technical quality and Q-ReAlign Mini for aesthetics; AP V2.5 is optional. Every model maintains its own scores, filters, and sort order.
+3. **Cull and compare**: Open any photo in the lightbox or compare multiple candidates side by side. **Checkboxes** define the scope for the next action; **★ stars** define the exact versions exported. AI crop suggestions are generated as candidates for you to adopt or ignore.
+4. **Review borderline picks**: Local Qwen writes aesthetic critiques, while external vision agents verify photos against existing scores and notes. Agent verdicts, human checks, and stars are stored separately.
+5. **Export**: Copy starred versions, build an offline report, or run both together into one folder. Reports list results per actual version and model (leaving missing scores blank) in HTML, CSV, and JSON. Re-export anytime after adding new reviews.
 
-| Mode | What it runs |
+## Modes and Models
+
+### Usage Modes
+
+| Mode | Best For |
 | --- | --- |
-| External Agent / Manual (`external`) | Import, cull, crop manually, and export without local model weights. Visual review requires an agent that can open images and call the local service. |
-| CPU Lite (`cpu`) | Run CPU-compatible scoring such as TOPIQ. Check the app for the availability of other steps. |
-| Local Models (`local`) | Choose scoring, written critique, and cropping steps under Models & Settings based on your hardware and installed weights. |
+| **External Agent / Manual** (`external`) | Import, cull, crop manually, and export without local model weights. Visual review requires an agent that can open images and call the local API. |
+| **CPU Lite** (`cpu`) | Run CPU-compatible local nodes such as TOPIQ image quality. Check the app UI for node readiness. |
+| **Local Models** (`local`) | Choose scoring, written critique, and crop suggestion nodes under **Models & Settings** according to your hardware. |
+
+### Supported Local Models
 
 | Model | Role |
 | --- | --- |
-| TOPIQ-NR KonIQ | Technical image quality score |
-| Q-ReAlign Mini 0.8B | Overall aesthetic reference score. Lite and Pro are available once their weights are installed. |
-| Aesthetic Predictor V2.5 | Overall aesthetic reference score. The app displays the raw score multiplied by 10. |
-| Qwen3.5-4B GGUF | Written aesthetic critique and comparison of original and cropped versions |
-| Q-Insight Q5_K_M | Optional technical image quality diagnosis |
-| FrameLite with a Qwen3.5-0.8B backbone | Proposes crop boxes for the app to preview |
+| **TOPIQ-NR KonIQ** | Technical image quality score |
+| **Q-ReAlign Mini 0.8B** | Overall aesthetic reference score (Lite / Pro selectable once installed) |
+| **Aesthetic Predictor V2.5** | Overall aesthetic reference score (displayed as raw score × 10) |
+| **Qwen3.5-4B GGUF** | Written aesthetic critique and original-vs-crop comparison |
+| **Q-Insight Q5_K_M** | On-demand technical image quality diagnosis |
+| **FrameLite + Qwen3.5-0.8B backbone** | Proposes crop boxes for preview inside the app |
 
-Download model weights as needed. See the [model download guide (Chinese)](runtime/models/模型下载说明.md) for upstream sources, required files, and local directories. Local GGUF critiques require a multimodal `llama-server` configured in Settings.
+Model weights are downloaded on demand. See the [model download guide (Chinese)](runtime/models/模型下载说明.md) for upstream sources, required files, and local paths. Local GGUF critiques require a multimodal `llama-server` configured in Settings.
 
 ```powershell
+# List available model downloads
 .\.venv\Scripts\python.exe tools/download_models.py --list
+
+# Download the quick-scoring preset
 .\.venv\Scripts\python.exe tools/download_models.py --preset quick
 ```
 
-## Agent workflows and visual review
+## Agent Workflows and Visual Review
 
-- The [workflow control skill](skills/frame-review-control/SKILL.md) lets an agent run a specific step for selected photos, check progress, and export results. Try “Score only the technical image quality for this batch, sort by score, and export a report.”
-- The [final visual review skill](skills/frame-review-final/SKILL.md) lets an agent open the exact versions, record its own observations before consulting earlier scores, and write results back to the same project. Try “Review these three photos and tell me which one you would keep.”
-- Create a review request from the browser and copy the handoff instructions to a vision-capable agent. The app can dispatch to supported local hosts. A text-only agent can summarize existing records. Visual review requires actually opening the images.
-- The app listens on the local loopback interface and stores review records locally. When you share images or records with an external agent, that agent may transfer them to the service it uses.
+Two built-in Agent Skills are included and can be synced from **Models & Settings** or pointed to directly:
 
-See the [final visual review protocol (Chinese)](最终视觉复核协议.md) for review fields, evidence scope, and rules for using prior ratings.
+- **[Workflow Control (`frame-review-control`)](skills/frame-review-control/SKILL.md)**: Run a specific node for selected photos, track progress, and export results (e.g., *"Score only the technical quality for this batch, sort by score, and export a report"*).
+- **[Final Visual Review (`frame-review-final`)](skills/frame-review-final/SKILL.md)**: Open the exact image versions, record independent observations before reading prior scores, and save per-image conclusions back into the same project (e.g., *"Review these three photos, check the scores, and tell me which one to keep"*).
+
+> [!NOTE]
+> **Privacy & local data boundary**: The workbench listens only on the local loopback address (`127.0.0.1`), stores review data locally, and gates writes behind a per-session token. If you hand images or context to an external agent, that host may send them to its configured model provider.
+
+See the [final visual review protocol (Chinese)](最终视觉复核协议.md) for review fields, evidence scope, and cross-batch history isolation rules.
 
 ## Development
 
-The backend uses FastAPI, SQLite, and a separate Python worker. The frontend uses React, TypeScript, and Vite. Follow the [setup guide (Chinese)](INSTALL_FOR_AGENT.md) to install dependencies, then build the frontend and start the service:
+The backend uses **FastAPI, SQLite, and a dedicated Python worker**; the frontend uses **React, TypeScript, and Vite**. Install dependencies following the [setup guide (Chinese)](INSTALL_FOR_AGENT.md), then:
+
+**Build frontend and start the server**
 
 ```powershell
 Set-Location frontend
@@ -82,15 +126,17 @@ Set-Location ..
 .\.venv\Scripts\python.exe -m backend.app.cli serve
 ```
 
+**Run tests and API smoke check**
+
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m backend.app.cli request GET /api/nodes
 ```
 
-See the [design and implementation notes (Chinese)](图片评审系统开发方案.md) for architecture and local data handling.
+See the [design and implementation notes (Chinese)](图片评审系统开发方案.md) for architecture details and local data boundaries.
 
 ## License
 
-Frame Review's original code, documentation, and skills use [Apache-2.0](LICENSE).
-
-The bundled FrameLite inference code retains its upstream [license](third_party/framelite/LICENSE), [notice](third_party/framelite/NOTICE), and [source record](third_party/framelite/SOURCE.json). Model weights are downloaded separately under their respective terms. [Model sources (Chinese)](runtime/models/模型下载说明.md)
+- Frame Review's original code, documentation, and skills are licensed under [Apache-2.0](LICENSE).
+- The bundled FrameLite inference code retains its upstream [license](third_party/framelite/LICENSE), [notice](third_party/framelite/NOTICE), and [source record](third_party/framelite/SOURCE.json).
+- Model weights are downloaded separately from upstream under their respective terms; see the [model download guide (Chinese)](runtime/models/模型下载说明.md).

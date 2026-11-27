@@ -1,78 +1,122 @@
-# Frame Review · 本地图片评审工作台
+<div align="center">
 
-简体中文 · [English](README.en.md)
+# Frame Review
 
-面向摄影选片和批量图像审查。导入一批照片，结合画质分与审美分选片，把拿不准的几张交给视觉 Agent 复核，最后导出精选照片和带来源的报告。
+**本地图片评审工作台 · 批量选片、分模型评分、视觉 Agent 复核与可追溯导出**
 
-- **选片**：按模型独立排序、筛选分数，并排对比照片，用星标保留要导出的版本。
-- **按需评审**：分别运行画质评分、审美评分、文字点评、裁剪或外部复核。
-- **留存结果**：原图只读。原图、标准化副本与裁剪候选各自保留对应的评分和意见。
-- **低配置也能用**：只需导入、手动选片、裁剪和导出时，选择外部 Agent / 纯手动模式即可，无需 GPU、模型权重或 PyTorch。
+[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB.svg)](#windows-快速开始)
+[![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](#windows-快速开始)
+[![Local-First](https://img.shields.io/badge/Architecture-Local--First-2EA043.svg)](#核心特性)
+
+**简体中文** · [English](README.en.md)
+
+[界面演示](#界面演示) · [核心特性](#核心特性) · [Windows 快速开始](#windows-快速开始) · [模式与模型](#使用模式与模型) · [Agent 复核](#agent-对话与视觉复核) · [开发](#开发)
+
+</div>
+
+---
+
+面向摄影选片和批量图像审查的本地工作台。导入一批照片，借助独立的画质分与审美分完成初筛，把拿不准的候选交给视觉 Agent 看图复核，最后导出精选照片与带来源记录的离线报告。
+
+![选片工作台：展示三张照片、独立模型分数与多位 Agent 的复核建议](docs/screenshots/workspace.png)
+
+<p align="center"><sub>在同一个审片项目中按模型独立排序、查看多方 Agent 建议，并用星标决定最终导出的版本。</sub></p>
+
+## 核心特性
+
+- **分模型独立打分，不混算黑盒总分**：技术画质（TOPIQ）与审美参考（Q-ReAlign / AP V2.5）各自独立展示、筛选和排序，不同模型互不覆盖。
+- **视觉 Agent 独立盲看 + 证据回写**：支持外部视觉 Agent 先独立看图并封存观察，再对照已有评分与评语给出结论；Agent 建议、人工核查与用户星标严格分轨，不自动改写保留决定。
+- **原图只读，版本精准隔离**：原图、标准化副本与裁剪候选各自保存对应的评分和意见，互不串用；导出时默认沿用原文件名（裁剪版自动加 `_cropN`）。
+- **低配置 / 无 GPU 也能用**：仅做导入、选片、并排对比、手动裁剪、外部 Agent 复核和导出时，选择「外部 Agent / 纯手动模式」即可，无需显卡、模型权重或 PyTorch。
 
 ## 界面演示
 
-![选片工作台，展示三张照片、独立模型分数和复核建议](docs/screenshots/workspace.png)
+| 大图与多模型看图复核 | 并排对比选片 |
+| :---: | :---: |
+| [![大图旁分别显示两位 Agent 的复核意见](docs/screenshots/visual-review.png)](docs/screenshots/visual-review.png) | [![并排比较两张照片和各模型分数](docs/screenshots/compare.png)](docs/screenshots/compare.png) |
+| 大图查看时可按版本切换，逐个展开不同模型的建议或记录人工核查 | 多张照片同屏比较构图与各模型分数，直接打星决定保留版本 |
 
-同一批照片里可以按模型排序、查看 Agent 的建议，并用星标保留要导出的版本。
+<div align="center">
 
-| 并排对比 | Agent 看图复核 | 精选与报告导出 |
-| --- | --- | --- |
-| [![并排比较两张照片和各模型分数](docs/screenshots/compare.png)](docs/screenshots/compare.png) | [![大图旁分别显示两位 Agent 的复核意见](docs/screenshots/visual-review.png)](docs/screenshots/visual-review.png) | [![导出两张精选照片与整批评分报告](docs/screenshots/export.png)](docs/screenshots/export.png) |
+[![导出两张精选照片与整批评分报告](docs/screenshots/export.png)](docs/screenshots/export.png)
 
-演示照片经授权用于截图展示。
+<sub>精选与报告一体化导出：复制到选定目录并自动附带 HTML / CSV / JSON 离线报告。演示照片经授权用于截图展示。</sub>
+
+</div>
 
 ## Windows 快速开始
 
-1. 安装 Python 3.12。若从源码安装且没有 `frontend/dist/index.html`，还需 Node.js 20+ 和 npm。使用带预构建前端的 Windows 发布包时，可跳过 Node.js。
-2. 在项目目录双击 **`一键安装.bat`**。只想先试用选片和报告，选「外部 Agent / 纯手动模式」；需要本地评分时再选本地档位并按需下载权重。
-3. 双击 **`启动评审.bat`**，保持窗口运行，然后在浏览器打开 [本地工作台](http://127.0.0.1:8765)。
+1. **获取代码**：克隆仓库或直接下载 ZIP 并解压：
+   ```powershell
+   git clone https://github.com/porfeng/frame-review.git
+   cd frame-review
+   ```
+2. **准备环境**：安装 **Python 3.12**。若从源码启动且目录中没有 `frontend/dist/index.html`，还需安装 **Node.js 20+** 与 npm（后续带预构建前端的 Windows 发布包可跳过 Node.js）。
+3. **运行安装向导**：在项目根目录双击 **`一键安装.bat`**，按提示选择运行模式。
+4. **启动工作台**：双击 **`启动评审.bat`** 并保持终端窗口运行，在浏览器打开 `http://127.0.0.1:8765`。
 
-使用 Agent 安装时，把 [部署指南](INSTALL_FOR_AGENT.md) 交给宿主，它可以检查 Python、显卡和模型就绪状态，并按你选的模式配置项目环境。
+> [!TIP]
+> **想零门槛先试用？** 在安装向导中选择「外部 Agent / 纯手动模式」，无需下载模型权重或安装 PyTorch，即可直接使用选片、对比、外部 Agent 复核和报告导出。
+>
+> **用 Agent 自动安装？** 把 [部署指南](INSTALL_FOR_AGENT.md) 交给你的 Agent 宿主，它会自动检查 Python、显卡与模型就绪状态并完成环境配置。
 
 ## 从导入到导出
 
-1. **导入照片。** 支持 JPG/JPEG、静态 PNG、普通单页 TIFF。底片扫描可先检查方向和边框。RAW/DNG 暂未接入。
-2. **按模型评分。** 快速评分可使用 TOPIQ 画质和 Q-ReAlign Mini 审美；也可按需加入 AP V2.5。不同模型的分数独立显示、筛选和排序。
-3. **看图选片。** 点图放大或并排对比。勾选决定下一步处理哪些实际图片版本，星标决定导出哪些版本。裁剪先生成候选，由你决定是否采用。
-4. **按需复核。** 本地 Qwen 可以写审美点评；外部视觉 Agent 可以核对已有评分和意见。Agent 的建议与人工核查、星标分别记录。
-5. **导出。** 在项目页选择复制保留照片、生成评分报告，或两项一起导出。报告按实际版本与模型列出结果，未评分项留空。离线报告包含 HTML、CSV 和 JSON；更新点评后可重新导出快照。
+1. **导入照片**：支持 JPG / JPEG、静态 PNG、普通单页 TIFF。底片扫描可先检查方向与边框（RAW / DNG 暂未接入）。
+2. **按模型评分**：快速评分可使用 TOPIQ 画质与 Q-ReAlign Mini 审美，也可按需开启 AP V2.5；各模型分数独立展示、筛选与排序。
+3. **看图选片**：点击放大看图或勾选多张并排对比。**勾选**决定下一步处理范围，**★ 星标**决定最终导出版本；AI 裁剪先生成候选，由你决定是否采用。
+4. **按需深度复核**：本地 Qwen 可生成文字审美点评；外部视觉 Agent 可核对已有评分与意见。Agent 建议、人工核查与星标分别独立记录。
+5. **导出交付**：在项目页一键复制保留照片、生成评分报告，或两项同时导出。离线报告包含 HTML、CSV 与 JSON，按实际版本和模型列明来源（未评分项留空）；补充复核后可重新导出快照。
 
-## 使用方式与模型
+## 使用模式与模型
 
-| 方式 | 适合的用途 |
+### 运行模式
+
+| 模式 | 适用场景 |
 | --- | --- |
-| 外部 Agent / 纯手动（external） | 无需本地权重即可导入、选片、手动裁剪和导出。看图复核需要能打开图片并调用本机接口的 Agent。 |
-| CPU 精简（cpu） | 可用支持 CPU 的本地节点，例如 TOPIQ 画质。其他节点以程序的就绪提示为准。 |
-| 本地模型（local） | 在「模型与设置」中按机器配置选择评分、文字点评和裁剪节点。 |
+| **外部 Agent / 纯手动**（`external`） | 无需本地模型权重即可导入、选片、手动裁剪与导出；看图复核需要能打开图片并调用本机接口的视觉 Agent。 |
+| **CPU 精简**（`cpu`） | 运行支持 CPU 的本地节点（如 TOPIQ 画质），其余节点以程序内的就绪提示为准。 |
+| **本地模型**（`local`） | 在「模型与设置」中按本机硬件选择评分、文字点评与裁剪节点。 |
+
+### 支持的本地模型
 
 | 模型 | 职责 |
 | --- | --- |
-| TOPIQ-NR KonIQ | 技术画质分 |
-| Q-ReAlign Mini 0.8B | 整体审美参考分，Lite/Pro 在文件就绪后可选 |
-| Aesthetic Predictor V2.5 | 整体审美参考分，页面将原始分数乘以 10 显示 |
-| Qwen3.5-4B GGUF | 文字审美点评、原图与裁剪的视觉比较 |
-| Q-Insight Q5_K_M | 按需技术画质诊断 |
-| FrameLite + Qwen3.5-0.8B 基座 | 提出裁剪框，由程序生成预览 |
+| **TOPIQ-NR KonIQ** | 技术画质评分 |
+| **Q-ReAlign Mini 0.8B** | 整体审美参考分（Lite / Pro 在权重就绪后可选） |
+| **Aesthetic Predictor V2.5** | 整体审美参考分（页面按原始分数 × 10 显示） |
+| **Qwen3.5-4B GGUF** | 文字审美点评、原图与裁剪版本的视觉比较 |
+| **Q-Insight Q5_K_M** | 按需技术画质诊断 |
+| **FrameLite + Qwen3.5-0.8B 基座** | 给出裁剪框候选，由程序生成裁剪预览 |
 
-模型权重按需获取。配套文件、下载链接和本地目录见 [模型下载说明](runtime/models/模型下载说明.md)。本地 GGUF 点评还需在设置中指定支持多模态的 `llama-server`。
+模型权重按需获取。配套文件、上游链接与本地目录说明见 [模型下载说明](runtime/models/模型下载说明.md)。本地 GGUF 文字点评需在设置中指定支持多模态的 `llama-server`。
 
 ```powershell
+# 查看可下载的模型清单
 .\.venv\Scripts\python.exe tools/download_models.py --list
+
+# 下载快速评分预设权重
 .\.venv\Scripts\python.exe tools/download_models.py --preset quick
 ```
 
-## Agent 对话与复核
+## Agent 对话与视觉复核
 
-- [流程控制](skills/frame-review-control/SKILL.md)支持按照片运行单个节点、查询进度和导出。例如「只给这批跑画质分，按分数排序并出报告」。
-- [最终视觉复核](skills/frame-review-final/SKILL.md)支持打开对应版本的图片、先独立观察再核对已有评分，把逐图结论写回同一个项目。例如「帮我看这三张，核对评分并告诉我更适合保留哪张」。
-- 网页可创建交接任务并复制指令给有视觉能力的 Agent。支持的本机宿主可按需派发；本地写入权限由本项目的会话凭据控制。只有文字能力的宿主可以整理记录，视觉复核需要真实看图。
-- 工作台服务监听本机回环地址。本地评审记录保存在电脑上。交给外部 Agent 的图片或资料可能随该宿主的处理方式传给它使用的服务。
+项目内置两份 Agent Skills，可在「模型与设置」中同步到本机宿主，或直接交给 Agent 读取：
 
-最终复核字段、证据范围和历史结果隔离见 [最终视觉复核协议](最终视觉复核协议.md)。
+- **[流程控制（frame-review-control）](skills/frame-review-control/SKILL.md)**：按指定照片运行单个节点、查询进度与导出，例如「只给这批跑画质分，按分数排序并出报告」。
+- **[最终视觉复核（frame-review-final）](skills/frame-review-final/SKILL.md)**：打开实际版本图片，先独立记录观察再核对已有评分，并将逐图结论写回同一项目，例如「帮我看这三张，核对评分并告诉我更适合保留哪张」。
+
+> [!NOTE]
+> **本地隐私与数据边界**：工作台默认仅监听本机回环地址（`127.0.0.1`），评审数据保存在本地，写入权限受项目会话凭据保护。若你将图片或上下文交给外部 Agent，对应数据会随该宿主的工作方式发送至其所使用的模型服务。
+
+复核字段规范、证据范围与跨项目历史隔离规则见 [最终视觉复核协议](最终视觉复核协议.md)。
 
 ## 开发
 
-后端为 FastAPI、SQLite 与独立 Python worker，前端为 React、TypeScript 和 Vite。从源码安装时，先按 [部署指南](INSTALL_FOR_AGENT.md) 安装依赖，再构建和启动：
+后端基于 **FastAPI + SQLite + 独立 Python Worker**，前端基于 **React + TypeScript + Vite**。从源码搭建时，先按 [部署指南](INSTALL_FOR_AGENT.md) 安装依赖：
+
+**构建前端并启动服务**
 
 ```powershell
 Set-Location frontend
@@ -82,15 +126,17 @@ Set-Location ..
 .\.venv\Scripts\python.exe -m backend.app.cli serve
 ```
 
+**运行测试与接口检查**
+
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m backend.app.cli request GET /api/nodes
 ```
 
-实现细节及本地数据边界见 [开发方案](图片评审系统开发方案.md)。
+架构设计与本地数据边界详见 [开发方案](图片评审系统开发方案.md)。
 
 ## 许可证
 
-Frame Review 的原创代码、文档和 Skills 采用 [Apache-2.0](LICENSE)。
-
-随项目附带的 FrameLite 推理代码适用其上游 [许可证](third_party/framelite/LICENSE) 和 [声明](third_party/framelite/NOTICE)，并附有 [来源记录](third_party/framelite/SOURCE.json)。模型权重按需向上游获取，适用各自的许可条款。[模型来源](runtime/models/模型下载说明.md)
+- Frame Review 原创代码、文档与 Skills 采用 [Apache-2.0](LICENSE) 许可证。
+- 项目附带的 FrameLite 推理代码适用其上游 [许可证](third_party/framelite/LICENSE) 与 [声明](third_party/framelite/NOTICE)，上游信息见 [来源记录](third_party/framelite/SOURCE.json)。
+- 本地模型权重按需向上游获取并适用各自许可条款，详见 [模型下载说明](runtime/models/模型下载说明.md)。
