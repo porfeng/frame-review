@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/JianzeLi-114/FrameLite",
+  "reference": "main",
+  "files_sha256": {
+    "framelite/__init__.py": "1ef4b139b6e7db07f89cf338b2fbb75c60fa84ce5da33f15c7cdfded452959a9",
+    "framelite/model.py": "d577c55d77f146f5867552b76e5b90f7557524339ca943cb6a55e2ca2c1b3461",
+    "framelite/geometry.py": "fa16a8f21c0599e9b07bbe0fc08b2d0205ad7d4ed9a471570f1dad8061e28c9c",
+    "requirements.txt": "e3dfd1b9f34eba6c04650cd4e8ea237eab981eaaa525874e57fe248b24ea9619",
+    "LICENSE": "a90640e527deba56c83ca8efd3dea93a5586ae86c668ffaf9b818f6d1bf8ceef",
+    "NOTICE": "1a29dd077bd34921ec2144f7d63ca81772c1e7861399bd5bc1c02c8cef620878"
+  }
+}

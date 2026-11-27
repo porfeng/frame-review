@@ -1,0 +1,4 @@
+interface:
+  display_name: "最终视觉审片"
+  short_description: "实际看图核对评分、模型分歧与裁剪取舍，保存逐图结论和最终复核报告"
+  default_prompt: "使用 $frame-review-final 查看实际图片，核对已有评分和模型意见，保存逐图复核并导出报告。"

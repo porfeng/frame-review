@@ -1,0 +1,12 @@
+# Local photo library, RGB previews, Agent API, saved reviews and reports only.
+# No local inference frameworks or model weights are required in external mode.
+fastapi==0.115.7
+uvicorn==0.34.2
+pydantic==2.13.3
+sqlalchemy==2.0.27
+python-multipart>=0.0.18
+httpx==0.28.1
+numpy==2.2.6
+Pillow==12.2.0
+tifffile>=2023.4.12
+imagecodecs==2026.10.10

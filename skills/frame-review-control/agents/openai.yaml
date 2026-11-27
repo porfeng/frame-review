@@ -1,0 +1,4 @@
+interface:
+  display_name: "图片评审对话控制"
+  short_description: "通过对话运行指定照片评审节点，按需跳过最终LLM复核并生成可排序报告"
+  default_prompt: "使用 $frame-review-control 按我的要求选择照片、运行指定节点，并决定是否最终复核和导出报告。"
