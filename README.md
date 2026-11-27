@@ -2,16 +2,17 @@
 
 # Frame Review
 
-**本地图片评审工作台 · 批量选片、分模型评分、视觉 Agent 复核与可追溯导出**
+**本地图片评审工作台 · 批量选片、分模型评分、内置 Agent Skills 看图复核与可追溯导出**
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB.svg)](#windows-快速开始)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](#windows-快速开始)
 [![Local-First](https://img.shields.io/badge/Architecture-Local--First-2EA043.svg)](#核心特性)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-Built--in-8B5CF6.svg)](#agent-对话与视觉复核)
 
 **简体中文** · [English](README.en.md)
 
-[界面演示](#界面演示) · [核心特性](#核心特性) · [Windows 快速开始](#windows-快速开始) · [模式与模型](#使用模式与模型) · [Agent 复核](#agent-对话与视觉复核) · [开发](#开发)
+[核心特性](#核心特性) · [界面演示](#界面演示) · [Windows 快速开始](#windows-快速开始) · [模式与模型](#使用模式与模型) · [Agent Skills](#agent-对话与视觉复核) · [开发](#开发)
 
 </div>
 
@@ -39,7 +40,9 @@
 
 <div align="center">
 
-[![导出两张精选照片与整批评分报告](docs/screenshots/export.png)](docs/screenshots/export.png)
+<a href="docs/screenshots/export.png">
+  <img src="docs/screenshots/export.png" alt="导出两张精选照片与整批评分报告" width="640" />
+</a>
 
 <sub>精选与报告一体化导出：复制到选定目录并自动附带 HTML / CSV / JSON 离线报告。演示照片经授权用于截图展示。</sub>
 
@@ -102,10 +105,12 @@
 
 ## Agent 对话与视觉复核
 
-项目内置两份 Agent Skills，可在「模型与设置」中同步到本机宿主，或直接交给 Agent 读取：
+项目内置两份标准 **Agent Skills**，可在「模型与设置」中一键同步到本机宿主，或直接让 Agent 读取：
 
-- **[流程控制（frame-review-control）](skills/frame-review-control/SKILL.md)**：按指定照片运行单个节点、查询进度与导出，例如「只给这批跑画质分，按分数排序并出报告」。
-- **[最终视觉复核（frame-review-final）](skills/frame-review-final/SKILL.md)**：打开实际版本图片，先独立记录观察再核对已有评分，并将逐图结论写回同一项目，例如「帮我看这三张，核对评分并告诉我更适合保留哪张」。
+| Skill | 用途 | 对话示例 |
+| --- | --- | --- |
+| **[`frame-review-control`](skills/frame-review-control/SKILL.md)** | 流程控制：对指定照片运行单个节点、查进度与导出报告 | 「只给这批跑画质分，按分数排序并出报告」 |
+| **[`frame-review-final`](skills/frame-review-final/SKILL.md)** | 最终视觉复核：打开实际版本图片，先独立盲看封存观察，再核对已有评分并回写逐图结论 | 「帮我看这三张，核对评分并告诉我更适合保留哪张」 |
 
 > [!NOTE]
 > **本地隐私与数据边界**：工作台默认仅监听本机回环地址（`127.0.0.1`），评审数据保存在本地，写入权限受项目会话凭据保护。若你将图片或上下文交给外部 Agent，对应数据会随该宿主的工作方式发送至其所使用的模型服务。

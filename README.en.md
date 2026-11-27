@@ -2,16 +2,17 @@
 
 # Frame Review
 
-**Local Photo Review Workbench · Batch Culling, Model-Specific Scoring, Vision-Agent Review & Traceable Exports**
+**Local Photo Review Workbench · Batch Culling, Model-Specific Scoring, Built-in Agent Skills & Traceable Exports**
 
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB.svg)](#quick-start-on-windows)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6.svg)](#quick-start-on-windows)
 [![Local-First](https://img.shields.io/badge/Architecture-Local--First-2EA043.svg)](#key-features)
+[![Agent Skills](https://img.shields.io/badge/Agent_Skills-Built--in-8B5CF6.svg)](#agent-workflows-and-visual-review)
 
 [简体中文](README.md) · **English**
 
-[Screenshots](#screenshots) · [Key Features](#key-features) · [Quick Start](#quick-start-on-windows) · [Modes & Models](#modes-and-models) · [Agent Review](#agent-workflows-and-visual-review) · [Development](#development)
+[Key Features](#key-features) · [Screenshots](#screenshots) · [Quick Start](#quick-start-on-windows) · [Modes & Models](#modes-and-models) · [Agent Skills](#agent-workflows-and-visual-review) · [Development](#development)
 
 </div>
 
@@ -39,7 +40,9 @@ A local-first workbench for photo culling and batch image review. Import a shoot
 
 <div align="center">
 
-[![Export two selected photos and a report for the full batch](docs/screenshots/export.png)](docs/screenshots/export.png)
+<a href="docs/screenshots/export.png">
+  <img src="docs/screenshots/export.png" alt="Export two selected photos and a report for the full batch" width="640" />
+</a>
 
 <sub>Unified export of starred photos and offline HTML / CSV / JSON reports. Demo photos appear in these screenshots with permission.</sub>
 
@@ -102,10 +105,12 @@ Model weights are downloaded on demand. See the [model download guide (Chinese)]
 
 ## Agent Workflows and Visual Review
 
-Two built-in Agent Skills are included and can be synced from **Models & Settings** or pointed to directly:
+Two built-in **Agent Skills** are included and can be synced to your local host from **Models & Settings** or pointed to directly:
 
-- **[Workflow Control (`frame-review-control`)](skills/frame-review-control/SKILL.md)**: Run a specific node for selected photos, track progress, and export results (e.g., *"Score only the technical quality for this batch, sort by score, and export a report"*).
-- **[Final Visual Review (`frame-review-final`)](skills/frame-review-final/SKILL.md)**: Open the exact image versions, record independent observations before reading prior scores, and save per-image conclusions back into the same project (e.g., *"Review these three photos, check the scores, and tell me which one to keep"*).
+| Skill | Purpose | Example Prompt |
+| --- | --- | --- |
+| **[`frame-review-control`](skills/frame-review-control/SKILL.md)** | Workflow control: run a specific node on selected photos, check progress, and export reports | *"Score only the technical quality for this batch, sort by score, and export a report"* |
+| **[`frame-review-final`](skills/frame-review-final/SKILL.md)** | Final visual review: open exact image versions, seal blind observations first, then verify prior scores and save per-image verdicts | *"Review these three photos, check the scores, and tell me which one to keep"* |
 
 > [!NOTE]
 > **Privacy & local data boundary**: The workbench listens only on the local loopback address (`127.0.0.1`), stores review data locally, and gates writes behind a per-session token. If you hand images or context to an external agent, that host may send them to its configured model provider.
