@@ -50,14 +50,23 @@ A local-first workbench for photo culling and batch image review. Import a shoot
 
 ## Quick Start on Windows
 
-1. **Get the repository**: Clone it or download and extract the ZIP archive:
-   ```powershell
-   git clone https://github.com/porfeng/frame-review.git
-   cd frame-review
-   ```
-2. **Prerequisites**: Install **Python 3.12**. A source checkout without `frontend/dist/index.html` also requires **Node.js 20+** and npm (future Windows release packages with a prebuilt frontend can skip Node.js).
-3. **Run the installer**: Double-click **`一键安装.bat`** in the project root and pick your preferred mode.
-4. **Launch the workbench**: Double-click **`启动评审.bat`**, keep the terminal open, and visit `http://127.0.0.1:8765` (use the language toggle in the top bar to switch to English).
+### Option 1: Recommended for Most Users (No Node.js Required)
+
+1. Install **Python 3.12** (check `Add python.exe to PATH` during setup).
+2. Download the latest Windows prebuilt archive (e.g. `frame-review-v0.1.0-windows.zip`, which bundles the prebuilt frontend) from [**GitHub Releases**](https://github.com/porfeng/frame-review/releases) and extract it.
+3. Double-click **`一键安装.bat`** and choose your mode in the setup wizard.
+4. Double-click **`启动评审.bat`**, keep the terminal open, and visit `http://127.0.0.1:8765` (use the top-bar toggle to switch the UI to English).
+
+### Option 2: From Source (Developers)
+
+Requires **Python 3.12** and **Node.js 20+** (for building the frontend):
+
+```powershell
+git clone https://github.com/porfeng/frame-review.git
+cd frame-review
+```
+
+Then double-click **`一键安装.bat`** and **`启动评审.bat`**.
 
 > [!TIP]
 > **Want to try it without a GPU?** Pick **External Agent / Manual** in the setup wizard to start culling, comparing, running external agent reviews, and exporting reports immediately—no weights or PyTorch needed.

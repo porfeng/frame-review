@@ -50,17 +50,26 @@
 
 ## Windows 快速开始
 
-1. **获取代码**：克隆仓库或直接下载 ZIP 并解压：
-   ```powershell
-   git clone https://github.com/porfeng/frame-review.git
-   cd frame-review
-   ```
-2. **准备环境**：安装 **Python 3.12**。若从源码启动且目录中没有 `frontend/dist/index.html`，还需安装 **Node.js 20+** 与 npm（后续带预构建前端的 Windows 发布包可跳过 Node.js）。
-3. **运行安装向导**：在项目根目录双击 **`一键安装.bat`**，按提示选择运行模式。
-4. **启动工作台**：双击 **`启动评审.bat`** 并保持终端窗口运行，在浏览器打开 `http://127.0.0.1:8765`。
+### 方式一：普通用户推荐（免装 Node.js）
+
+1. 安装 **Python 3.12**（安装时勾选 `Add python.exe to PATH`）。
+2. 前往 [**GitHub Releases**](https://github.com/porfeng/frame-review/releases) 下载最新版 Windows 预构建包（如 `frame-review-v0.1.0-windows.zip`，已内置编译好的前端页面），解压到本地目录。
+3. 双击 **`一键安装.bat`**，按提示选择运行模式。
+4. 双击 **`启动评审.bat`** 并保持终端窗口运行，在浏览器打开 `http://127.0.0.1:8765`。
+
+### 方式二：从源码安装（开发者）
+
+需要 **Python 3.12** 与 **Node.js 20+**（用于自动构建前端）：
+
+```powershell
+git clone https://github.com/porfeng/frame-review.git
+cd frame-review
+```
+
+随后同样双击 **`一键安装.bat`** 与 **`启动评审.bat`** 即可。
 
 > [!TIP]
-> **想零门槛先试用？** 在安装向导中选择「外部 Agent / 纯手动模式」，无需下载模型权重或安装 PyTorch，即可直接使用选片、对比、外部 Agent 复核和报告导出。
+> **没有显卡 / 想先零配置体验？** 在安装向导中选择「外部 Agent / 纯手动模式」，无需下载模型权重或安装 PyTorch，即可直接使用选片、对比、外部 Agent 复核和报告导出。
 >
 > **用 Agent 自动安装？** 把 [部署指南](INSTALL_FOR_AGENT.md) 交给你的 Agent 宿主，它会自动检查 Python、显卡与模型就绪状态并完成环境配置。
 
