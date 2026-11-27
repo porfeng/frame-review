@@ -9,6 +9,18 @@
 - **留存结果**：原图只读。原图、标准化副本与裁剪候选各自保留对应的评分和意见。
 - **低配置也能用**：只需导入、手动选片、裁剪和导出时，选择外部 Agent / 纯手动模式即可，无需 GPU、模型权重或 PyTorch。
 
+## 界面演示
+
+![选片工作台，展示三张照片、独立模型分数和复核建议](docs/screenshots/workspace.png)
+
+同一批照片里可以按模型排序、查看 Agent 的建议，并用星标保留要导出的版本。
+
+| 并排对比 | Agent 看图复核 | 精选与报告导出 |
+| --- | --- | --- |
+| [![并排比较两张照片和各模型分数](docs/screenshots/compare.png)](docs/screenshots/compare.png) | [![大图旁分别显示两位 Agent 的复核意见](docs/screenshots/visual-review.png)](docs/screenshots/visual-review.png) | [![导出两张精选照片与整批评分报告](docs/screenshots/export.png)](docs/screenshots/export.png) |
+
+演示照片经授权用于截图展示。
+
 ## Windows 快速开始
 
 1. 安装 Python 3.12。若从源码安装且没有 `frontend/dist/index.html`，还需 Node.js 20+ 和 npm。使用带预构建前端的 Windows 发布包时，可跳过 Node.js。

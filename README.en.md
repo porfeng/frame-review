@@ -9,6 +9,18 @@ Frame Review is a local workbench for photo culling and batch image review. Impo
 - **Keep results tied to the right image.** Original files are read-only. Originals, standardized copies, and crop candidates each retain their own scores and reviews.
 - **Work without a GPU.** Manual import, culling, cropping, and export work in External Agent / Manual mode without model weights or PyTorch.
 
+## Screenshots
+
+![Culling workspace showing three photos, model-specific scores, and agent recommendations](docs/screenshots/workspace.png)
+
+Within one batch, sort by model, review the agents' suggestions, and star the versions you want to export.
+
+| Side-by-side comparison | Agent visual review | Photo and report export |
+| --- | --- | --- |
+| [![Two photos and their model scores side by side](docs/screenshots/compare.png)](docs/screenshots/compare.png) | [![A photo preview with separate reviews from two agents](docs/screenshots/visual-review.png)](docs/screenshots/visual-review.png) | [![Export two selected photos and a report for the full batch](docs/screenshots/export.png)](docs/screenshots/export.png) |
+
+Demo photos appear in these screenshots with permission.
+
 ## Quick start on Windows
 
 1. Install Python 3.12. A source checkout without `frontend/dist/index.html` also needs Node.js 20+ and npm. A Windows release package with a prebuilt frontend can skip Node.js.
